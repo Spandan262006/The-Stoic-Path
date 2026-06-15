@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Stoic Path — Complete Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=EB+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090F;--bg1:#111420;--bg2:#181D2C;
+  --gold:#C9912A;--gdim:rgba(201,145,42,.15);--ember:#D95C18;
+  --t1:#EDE9DC;--t2:#8A8A9A;--t3:#50505E;
+  --bdr:rgba(255,255,255,.07);--r:10px;
+  --ci:#5882E8;--cib:rgba(88,130,232,.13);
+  --cs:#3EBD7A;--csb:rgba(62,189,122,.13);
+  --cw:#C98A1A;--cwb:rgba(201,138,26,.13);
+  --cd:#E04848;--cdb:rgba(224,72,72,.13);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:'Inter',sans-serif;min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+em{color:var(--gold);font-style:italic}
+
+/* TOP BAR */
+.topbar{height:3px;background:linear-gradient(90deg,var(--ember),var(--gold),#F2DC80,var(--gold),var(--ember))}
+
+/* HERO */
+.hero{
+  padding:4.5rem 1.5rem 3rem;text-align:center;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(201,145,42,.13) 0%,transparent 68%);
+  border-bottom:1px solid var(--bdr);position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,.018) 60px),
+             repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,.018) 60px);
+  pointer-events:none;
+}
+.eyebrow{
+  font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.1rem;opacity:.85;
+  display:flex;align-items:center;justify-content:center;gap:.85rem;
+}
+.eyebrow::before,.eyebrow::after{content:'';flex:1;max-width:48px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,145,42,.55))}
+.eyebrow::after{background:linear-gradient(90deg,rgba(201,145,42,.55),transparent)}
+.hero h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.1rem,7vw,3.9rem);
+  font-weight:700;letter-spacing:.06em;line-height:1.04;
+  background:linear-gradient(140deg,#F4E09A 0%,var(--gold) 38%,var(--ember) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:.9rem;position:relative;
+}
+.hero-sub{font-size:.9375rem;color:var(--t2);max-width:510px;margin:0 auto 1.75rem;line-height:1.78}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.pill{
+  font-size:11.5px;font-weight:500;letter-spacing:.03em;padding:4px 12px;
+  border-radius:20px;border:1px solid rgba(201,145,42,.22);
+  color:rgba(201,145,42,.75);background:rgba(201,145,42,.05);
+}
+
+/* STICKY NAV */
+.nav-shell{
+  position:sticky;top:0;z-index:50;
+  background:rgba(9,9,15,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bdr);
+}
+.nav{
+  display:flex;gap:4px;padding:.7rem 1.2rem;
+  overflow-x:auto;scrollbar-width:none;max-width:920px;margin:0 auto;
+}
+.nav::-webkit-scrollbar{display:none}
+.tab{
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;
+  border:1px solid transparent;cursor:pointer;color:var(--t2);
+  background:transparent;transition:all .2s;font-family:'Inter',sans-serif;
+}
+.tab:hover{color:var(--t1);border-color:rgba(201,145,42,.22);background:rgba(201,145,42,.05)}
+.tab.on{
+  background:var(--gold);color:#08080C;border-color:transparent;
+  box-shadow:0 0 22px rgba(201,145,42,.38),0 2px 10px rgba(0,0,0,.4);
+  font-weight:600;
+}
+
+/* MAIN */
+.main{max-width:870px;margin:0 auto;padding:2.25rem 1.25rem 5rem}
+.sec{display:none}
+.sec.on{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* SECTION HEADER */
+.sh{margin-bottom:2rem}
+.sh h2{
+  font-family:'Cinzel',serif;font-size:1.4rem;font-weight:600;
+  color:var(--t1);letter-spacing:.03em;margin-bottom:.4rem;
+}
+.sh p{font-size:.875rem;color:var(--t2);line-height:1.78;max-width:640px}
+
+/* PHASE DIVIDER */
+.ph{
+  display:flex;align-items:center;gap:.75rem;
+  font-size:10.5px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--gold);margin:2.1rem 0 .9rem;
+}
+.ph::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,145,42,.32),transparent)}
+
+/* CARD */
+.card{
+  background:var(--bg1);border:1px solid var(--bdr);
+  border-radius:var(--r);padding:1.05rem 1.2rem;margin-bottom:.6rem;
+  transition:border-color .2s,box-shadow .2s,transform .15s;
+}
+.card:hover{border-color:rgba(201,145,42,.2);box-shadow:0 4px 24px rgba(0,0,0,.35);transform:translateY(-1px)}
+.ct{font-size:.9375rem;font-weight:600;color:var(--t1);margin:4px 0 4px}
+.cb{font-size:.8125rem;color:var(--t2);line-height:1.72}
+.cb strong{color:var(--t1);font-weight:500}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:.6rem;margin-bottom:.6rem}
+
+/* BADGE */
+.b{display:inline-block;font-size:11px;font-weight:500;padding:2px 10px;border-radius:20px;margin-bottom:6px}
+.bi{background:var(--cib);color:var(--ci)}
+.bs{background:var(--csb);color:var(--cs)}
+.bw{background:var(--cwb);color:var(--cw)}
+.bd{background:var(--cdb);color:var(--cd)}
+.bm{background:var(--bg2);color:var(--t2)}
+
+/* STEP ROW */
+.step{display:flex;gap:12px;align-items:flex-start;margin-bottom:.7rem}
+.step:last-child{margin-bottom:0}
+.sn{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;flex-shrink:0;margin-top:2px;
+}
+.sni{background:var(--cib);color:var(--ci)}
+.sns{background:var(--csb);color:var(--cs)}
+.snw{background:var(--cwb);color:var(--cw)}
+.snd{background:var(--cdb);color:var(--cd)}
+.sc{flex:1}
+.st{font-size:.875rem;font-weight:600;color:var(--t1);margin-bottom:3px}
+.sdesc{font-size:.8125rem;color:var(--t2);line-height:1.67}
+
+/* PAUSE LETTERS */
+.pl{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:15px;font-weight:700;
+  background:var(--cdb);color:var(--cd);
+  border:1px solid rgba(224,72,72,.32);
+  box-shadow:0 0 14px rgba(224,72,72,.16);
+}
+
+/* VIRTUE LEFT BORDERS */
+.vw{border-left:3px solid var(--ci)}
+.vj{border-left:3px solid var(--cs)}
+.vc{border-left:3px solid var(--cd)}
+.vt{border-left:3px solid var(--cw)}
+
+/* QUOTE */
+.qt{
+  border-left:2px solid var(--gold);background:var(--gdim);
+  border-radius:0 var(--r) var(--r) 0;
+  padding:.85rem 1.15rem;margin:1.3rem 0;
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:1.0625rem;color:var(--t1);line-height:1.82;
+}
+.qt cite{
+  display:block;font-family:'Inter',sans-serif;font-style:normal;
+  font-size:.8125rem;color:var(--gold);font-weight:500;margin-top:.4rem;
+}
+
+/* INFO BOX */
+.ib{
+  background:var(--bg2);border-radius:var(--r);border:1px solid var(--bdr);
+  padding:.9rem 1.1rem;font-size:.8125rem;color:var(--t2);
+  margin-bottom:.8rem;line-height:1.72;
+}
+.ib strong{color:var(--t1);font-weight:500}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero{padding:2.75rem 1rem 2.25rem}
+  .hero h1{font-size:2.1rem}
+  .nav{padding:.6rem .9rem}
+  .tab{padding:6px 12px;font-size:12px}
+  .g2{grid-template-columns:1fr}
+  .main{padding:1.5rem 1rem 3.5rem}
+  .sh h2{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<header class="hero">
+  <div class="eyebrow">Complete Training System</div>
+  <h1>THE STOIC PATH</h1>
+  <p class="hero-sub">Not emotion suppression. A training system for building an unshakeable inner life that no external event can touch.</p>
+  <div class="pills">
+    <span class="pill">🏛 Foundation</span>
+    <span class="pill">📖 Books</span>
+    <span class="pill">⚡ Daily Drills</span>
+    <span class="pill">🔥 Under Pressure</span>
+    <span class="pill">🗺 The Journey</span>
+  </div>
+</header>
+
+<nav class="nav-shell">
+  <div class="nav" id="nav"></div>
+</nav>
+
+<main class="main">
+
+<!-- ═══ SECTION 1: FOUNDATION ═══ -->
+<div class="sec on" data-label="Foundation" data-icon="🏛">
+  <div class="sh">
+    <h2>What Stoicism Actually Is</h2>
+    <p>Not emotion suppression. A <em>training system</em> for building an unshakeable inner life that no external event can touch.</p>
+  </div>
+
+  <div class="ib"><strong>The biggest myth:</strong> Stoics feel nothing. The truth: Stoics feel everything — and have built the capacity to respond rather than react. Calm is not a mood they were born with. It is a skill they drilled daily for years.</div>
+
+  <div class="ph">The one core law — everything builds from here</div>
+  <div class="card">
+    <span class="b bi">Dichotomy of Control</span>
+    <p class="ct">Some things are in your control. Everything else is not.</p>
+    <p class="cb">In your control: your thoughts, judgments, choices, and responses. Outside your control: other people, their opinions, outcomes, external events. All your pain comes from trying to control the second list. All your power comes from mastering the first. This is not a concept — it is an operating system you rebuild yourself around.</p>
+  </div>
+
+  <div class="ph">The four virtues — your internal compass</div>
+  <div class="g2">
+    <div class="card vw">
+      <span class="b bi">Wisdom / Sophia</span>
+      <p class="ct">See clearly</p>
+      <p class="cb">The ability to distinguish what is truly good, bad, or indifferent. Not book-smart — life-wise. The root of every other virtue. Without it, the others are blind.</p>
+    </div>
+    <div class="card vj">
+      <span class="b bs">Justice / Dikaiosyne</span>
+      <p class="ct">Act rightly toward others</p>
+      <p class="cb">Treating every person — friend, enemy, stranger — with fairness and genuine goodwill. The Stoics believed you are part of something far larger than yourself.</p>
+    </div>
+    <div class="card vc">
+      <span class="b bd">Courage / Andreia</span>
+      <p class="ct">Do what is right anyway</p>
+      <p class="cb">Not fearlessness — acting despite fear. Speaking truth when it costs you. Holding your ground when tested. Physical and moral courage are one and the same.</p>
+    </div>
+    <div class="card vt">
+      <span class="b bw">Temperance / Sophrosyne</span>
+      <p class="ct">Govern your impulses</p>
+      <p class="cb">Self-discipline. The gap between impulse and action. This is the virtue you are most immediately training every time you choose not to lash out. Start here.</p>
+    </div>
+  </div>
+
+  <div class="ph">The three masters — know who you are learning from</div>
+  <div class="g2">
+    <div class="card">
+      <span class="b bi">Marcus Aurelius · 121–180 AD</span>
+      <p class="ct">The emperor who had every reason to lose it</p>
+      <p class="cb">Ruled the most powerful empire in history. Faced wars, plagues, betrayal, and the deaths of his children. Wrote <em>Meditations</em> as private notes to himself — never meant to be published. He wasn't calm by nature. He had to build it. The most relatable Stoic.</p>
+    </div>
+    <div class="card">
+      <span class="b bs">Epictetus · 50–135 AD</span>
+      <p class="ct">The slave who owned his mind completely</p>
+      <p class="cb">Born into slavery. Physically disabled after his master broke his leg. Built a philosophy entirely from within. His core teaching: you cannot be harmed unless you choose to be. No excuses. No softening. The most uncompromising Stoic.</p>
+    </div>
+    <div class="card">
+      <span class="b bw">Seneca · 4 BC–65 AD</span>
+      <p class="ct">The writer who made it human</p>
+      <p class="cb">Statesman, playwright, advisor to emperors. Wrote about time, grief, anger, friendship, and death with warmth and wit. His letters to Lucilius are private coaching conversations across 2,000 years. The most readable Stoic.</p>
+    </div>
+  </div>
+
+  <div class="qt">"You have power over your mind — not outside events. Realize this, and you will find strength."<cite>— Marcus Aurelius, Meditations</cite></div>
+</div>
+
+<!-- ═══ SECTION 2: BOOKS ═══ -->
+<div class="sec" data-label="Books" data-icon="📖">
+  <div class="sh">
+    <h2>Your Reading Roadmap</h2>
+    <p>Read in this order. Don't skip phases. Each book builds the foundation for the next. Don't collect them — read them slowly and live them.</p>
+  </div>
+
+  <div class="ph">Phase 1 — entry · months 1 to 2</div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sns">1</div>
+      <div class="sc">
+        <span class="b bs">Start here, today</span>
+        <p class="ct">The Daily Stoic — Ryan Holiday</p>
+        <p class="cb">366 meditations, one per day. Practical, accessible, and built around all three masters. Read one page every morning before checking your phone. This is your entry point — it makes the ancient texts immediately applicable to modern life.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sns">2</div>
+      <div class="sc">
+        <span class="b bs">Read alongside it</span>
+        <p class="ct">Meditations — Marcus Aurelius (Gregory Hays translation only)</p>
+        <p class="cb">The private journal of a Roman Emperor, written for no one but himself. Raw, honest, repetitive — because practice is repetitive. The Hays translation reads like it was written yesterday. Non-negotiable. You will return to this book for the rest of your life.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sns">3</div>
+      <div class="sc">
+        <span class="b bs">50 pages, read in one sitting</span>
+        <p class="ct">On the Shortness of Life — Seneca</p>
+        <p class="cb">Changes your relationship with time permanently. Seneca's argument: life is not short — you are wasting it. One of the most important things written in the last 2,000 years. Read it in one sitting, then sit with it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph">Phase 2 — building the method · months 3 to 6</div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sni">4</div>
+      <div class="sc">
+        <span class="b bi">The core Stoic text</span>
+        <p class="ct">Enchiridion (The Handbook) — Epictetus</p>
+        <p class="cb">53 passages. The shortest, most concentrated expression of Stoicism that exists. No fluff. Written by a man who was a slave — which means zero room for excuses. Read slowly. Underline everything. Reread every month.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sni">5</div>
+      <div class="sc">
+        <span class="b bi">Modern application</span>
+        <p class="ct">The Obstacle Is the Way — Ryan Holiday</p>
+        <p class="cb">Turns Marcus Aurelius's core idea into a practical framework: the obstacle is the path. Full of real historical examples — entrepreneurs, generals, athletes. The book that introduced millions of men to Stoicism.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sni">6</div>
+      <div class="sc">
+        <span class="b bi">Psychology meets philosophy</span>
+        <p class="ct">How to Think Like a Roman Emperor — Donald Robertson</p>
+        <p class="cb">A psychologist traces exactly how Marcus Aurelius used Stoicism as cognitive therapy. Maps ancient practices directly to modern CBT research. The most actionable how-to on Stoicism that exists. Read this when you're ready to go from understanding to applying.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sni">7</div>
+      <div class="sc">
+        <span class="b bi">Structured framework</span>
+        <p class="ct">A Guide to the Good Life — William Irvine</p>
+        <p class="cb">The most systematic breakdown of Stoic practices for modern life. Introduces the "trichotomy of control" — full, partial, and no control. Excellent for analytical minds who want a clear framework before diving into primary texts.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph">Phase 3 — go to the source · months 7 to 12+</div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">8</div>
+      <div class="sc">
+        <span class="b bw">Primary source</span>
+        <p class="ct">Letters from a Stoic (Epistulae Morales) — Seneca</p>
+        <p class="cb">124 letters to his friend Lucilius covering death, time, friendship, wealth, grief, and anger. Dense and deeply rewarding. Read one letter per day. The most human Stoic writing ever produced — it reads like Seneca is in the room coaching you personally.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">9</div>
+      <div class="sc">
+        <span class="b bw">Primary source</span>
+        <p class="ct">Discourses — Epictetus</p>
+        <p class="cb">Four surviving books of his actual lectures, completely unfiltered. This is Epictetus in full — demanding, ruthless, honest. He had no patience for people who understood Stoicism but didn't live it. He will make you uncomfortable. That's the point.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">10</div>
+      <div class="sc">
+        <span class="b bw">Seneca on your exact problem</span>
+        <p class="ct">On Anger — Seneca</p>
+        <p class="cb">Three volumes dedicated entirely to anger — its causes, its damage, and its cure. Seneca wrote this because anger was one of the most destructive forces in Roman society. Read this once you have 6+ months of foundation. It will land completely differently.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">11</div>
+      <div class="sc">
+        <span class="b bw">The deepest analysis</span>
+        <p class="ct">The Inner Citadel — Pierre Hadot</p>
+        <p class="cb">A philosopher's deep analysis of Marcus Aurelius. Introduces the concept of Stoic "spiritual exercises." Fundamentally changes how you read Meditations — which is why you must read Meditations at least twice before picking this up.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 3: DAILY DRILLS ═══ -->
+<div class="sec" data-label="Daily Drills" data-icon="⚡">
+  <div class="sh">
+    <h2>Your Daily Training Regimen</h2>
+    <p>Stoicism is not a belief system. It is a practice. What you do every single day builds the man you become under pressure.</p>
+  </div>
+
+  <div class="ph">Morning ritual — 25 to 30 minutes, non-negotiable</div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">1</div>
+      <div class="sc">
+        <p class="st">Cold Shower — 5 minutes</p>
+        <p class="sdesc">Your first act of voluntary discomfort. Your body screams. You breathe through it anyway. This is a controlled daily practice of the exact skill you're building: staying calm when something feels unbearable. Get in before your mind wakes up enough to negotiate. Do not skip this.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">2</div>
+      <div class="sc">
+        <p class="st">Premeditatio Malorum — Premeditation of Adversity — 5 minutes</p>
+        <p class="sdesc">Sit still. Ask: what could go wrong today? Who might challenge you? What frustrations are likely? Then mentally rehearse your calm response. You are not being pessimistic — you are making the future familiar so it cannot ambush you. The Stoics called this training the mind against surprise.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">3</div>
+      <div class="sc">
+        <p class="st">Read One Stoic Passage — 10 minutes</p>
+        <p class="sdesc">Open Meditations, The Daily Stoic, or Letters from a Stoic. Read one short section slowly. Let it land fully. Then ask: how does this apply to today specifically? Don't collect wisdom. Apply it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">4</div>
+      <div class="sc">
+        <p class="st">Set a Single Virtue Intention — 2 minutes</p>
+        <p class="sdesc">Choose one virtue for today. "Today I practice temperance" means: I will feel the lash-out impulse rising and I will breathe instead of acting. Give the entire day one clear north star. Do not try to practice all four at once. One. Only one.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn snw">5</div>
+      <div class="sc">
+        <p class="st">Memento Mori Moment — 1 minute</p>
+        <p class="sdesc">Look in the mirror or sit still. Say internally: "I will die. This day will not come again." Not morbid — perspective-giving. Whatever feels enormous this morning probably isn't. And whatever truly matters, matters fully right now. Do this every morning without exception.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph">During the day — micro-drills, practiced constantly</div>
+  <div class="g2">
+    <div class="card">
+      <span class="b bs">Drill</span>
+      <p class="ct">The Control Check</p>
+      <p class="cb">When stressed, pause and ask: "Is this in my control?" If yes, act. If no, release. Practice this with every frustration — large and small. Make it a reflex before you need it in a crisis.</p>
+    </div>
+    <div class="card">
+      <span class="b bs">Drill</span>
+      <p class="ct">Observer Mode</p>
+      <p class="cb">When heat rises, mentally step outside yourself. Watch your own reaction as if you're watching someone else. Name what you see: "I am getting angry right now." Naming creates a gap. The gap is everything.</p>
+    </div>
+    <div class="card">
+      <span class="b bs">Drill</span>
+      <p class="ct">The 3-Second Rule</p>
+      <p class="cb">Before responding to anything triggering, take 3 deliberate seconds. Not to think of a comeback — to simply not react yet. Practice this even in low-stakes moments. You are building the neural pathway that fires when you truly need it.</p>
+    </div>
+    <div class="card">
+      <span class="b bs">Drill</span>
+      <p class="ct">Voluntary Discomfort (Weekly)</p>
+      <p class="cb">Once a week: skip a meal. Sleep on the floor. Speak less than usual. The goal is proving to yourself that you can survive discomfort — which permanently removes its power over you. Epictetus practiced this as a slave. You practice it by choice.</p>
+    </div>
+    <div class="card">
+      <span class="b bs">Drill</span>
+      <p class="ct">View From Above</p>
+      <p class="cb">When something feels enormous — zoom out. Imagine seeing the situation from 1,000 feet. Then from orbit. Then from the scale of history. What does it look like now? Marcus used this in the middle of battles and plagues.</p>
+    </div>
+    <div class="card">
+      <span class="b bs">Drill</span>
+      <p class="ct">Amor Fati — Love Your Fate</p>
+      <p class="cb">When something bad happens, say internally: "This is exactly what I needed." Not fake optimism — an active choice to use everything as material. The Stoic turns every obstacle into fuel. Every adversity is curriculum.</p>
+    </div>
+  </div>
+
+  <div class="ph">Evening ritual — 15 to 20 minutes, every night</div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sni">1</div>
+      <div class="sc">
+        <p class="st">The Three Questions — Write in a Journal</p>
+        <p class="sdesc">Answer these three questions: Where did I act from virtue today? Where did I fall short? What will I do differently tomorrow? No self-flagellation. No excuses. Just honest accounting. This is exactly how Marcus Aurelius trained himself over 20 years of ruling an empire.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sni">2</div>
+      <div class="sc">
+        <p class="st">Negative Visualization — 5 minutes</p>
+        <p class="sdesc">Spend a few minutes imagining what you could lose: your health, the people you love, your ability to do your work. Not to suffer — to feel gratitude for what exists right now. Let the imagined absence make the present vivid and precious. Then release it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="sn sni">3</div>
+      <div class="sc">
+        <p class="st">The Anger Debrief — When Needed</p>
+        <p class="sdesc">If you lashed out today: write it down without judgment. What triggered it? What belief was being threatened? What did the lash-out actually accomplish? What would the calmer version of you have done? Study yourself like a scientist studies a subject.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 4: UNDER PRESSURE ═══ -->
+<div class="sec" data-label="Under Pressure" data-icon="🔥">
+  <div class="sh">
+    <h2>When You Feel It Happening</h2>
+    <p>These techniques work in real time — in the middle of a conversation, a confrontation, or a moment of full crisis. Practice them before you need them.</p>
+  </div>
+
+  <div class="ph">The PAUSE method — deploy the instant you are triggered</div>
+
+  <div class="card">
+    <div class="step">
+      <div class="pl">P</div>
+      <div class="sc">
+        <p class="st">Pause Physically</p>
+        <p class="sdesc">Stop mid-sentence if needed. Take one visible, deliberate breath. Say "give me a moment." This single act is already the calmest thing in the room. Silence is power, not weakness. No one who is about to lose control takes a deliberate pause first.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="pl">A</div>
+      <div class="sc">
+        <p class="st">Acknowledge the Trigger Internally</p>
+        <p class="sdesc">Name it silently: "My ego is being challenged." "They are questioning something I believe." You cannot be controlled by what you have clearly identified and named. The act of naming creates the observer. The observer does not react.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="pl">U</div>
+      <div class="sc">
+        <p class="st">Uncouple Your Belief from Your Identity</p>
+        <p class="sdesc">Ask: "Is this attacking me, or attacking an idea I hold?" Epictetus: it is not things that upset us but our judgment about them. Your belief is a tool you carry — it can be examined, challenged, and even changed without threatening who you are.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="pl">S</div>
+      <div class="sc">
+        <p class="st">Select Your Response from Virtue</p>
+        <p class="sdesc">Ask: which virtue applies right now? Wisdom says: hear them out fully before responding. Temperance says: do not act from impulse. Justice says: treat them fairly even if they are wrong. Choose your response from virtue, not from ego. Always from virtue.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="pl">E</div>
+      <div class="sc">
+        <p class="st">Engage from Strength</p>
+        <p class="sdesc">Respond calmly, firmly, without cruelty. Marcus described his teacher Sextus as "free of passion and yet full of love." Unmoved does not mean cold. The Stoic response is grounded and kind simultaneously. That combination is the most powerful thing in any room.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph">Situational techniques — for specific moments</div>
+  <div class="g2">
+    <div class="card">
+      <span class="b bd">When someone attacks your beliefs</span>
+      <p class="ct">The Epictetus Reframe</p>
+      <p class="cb">Internal script: "My <em>opinion</em> is making me angry, not them. They are acting as they understand how to. What are they telling me about themselves?" Curiosity kills reactivity completely.</p>
+    </div>
+    <div class="card">
+      <span class="b bd">When someone disrespects you</span>
+      <p class="ct">The Marcus Response</p>
+      <p class="cb">"How much time have I lost to anger? Far more than the things that caused it." Their opinion of you is outside your control. Your dignity is not. Let the disrespect land — then release it without carrying it.</p>
+    </div>
+    <div class="card">
+      <span class="b bd">When rage is building fast</span>
+      <p class="ct">The Delay Technique</p>
+      <p class="cb">Seneca: "The greatest remedy for anger is delay." Say "I'll come back to this" and mean it. Give the cortisol time to leave your bloodstream. What feels catastrophic in the moment often feels manageable in 3 minutes.</p>
+    </div>
+    <div class="card">
+      <span class="b bd">When facing fear or crisis</span>
+      <p class="ct">The Dichotomy Split</p>
+      <p class="cb">In your mind or on paper: draw a line. Left: what I cannot control here. Right: what I can. Put every ounce of energy on the right column. This is the entire Stoic stress response condensed to its essence.</p>
+    </div>
+    <div class="card">
+      <span class="b bd">When you feel overwhelmed</span>
+      <p class="ct">Confine to the Present</p>
+      <p class="cb">"Confine yourself to the present." — Marcus Aurelius. You cannot be overwhelmed by one single moment. Focus only on the next action. Not the hour. Not tomorrow. The very next thing your hand can do right now.</p>
+    </div>
+    <div class="card">
+      <span class="b bd">When you've already reacted badly</span>
+      <p class="ct">Accountability Without Destruction</p>
+      <p class="cb">Stoicism does not demand perfection. It demands honest accountability without self-destruction. Study the failure. Extract the lesson. Return to practice. The only real failure is abandoning the path entirely.</p>
+    </div>
+  </div>
+
+  <div class="ph">Advanced in-the-moment practices — for when you are ready</div>
+
+  <div class="card">
+    <span class="b bi">Advanced</span>
+    <p class="ct">The Sage Visualization</p>
+    <p class="cb">In a heated moment, pause and ask: "What would a perfectly wise person do right now?" Not a fantasy — a practical compass. Marcus used this regularly. You are not yet the sage. But you can ask what the sage would do. The answer arrives almost immediately. Then do that.</p>
+  </div>
+
+  <div class="card">
+    <span class="b bi">Advanced</span>
+    <p class="ct">Contemplate the Ephemeral</p>
+    <p class="cb">When deeply triggered, hold this: "This person will die. I will die. This moment will pass and be gone permanently." Not nihilism — the opposite. When death is present, pettiness evaporates instantly. Marcus returned to mortality specifically when he felt anger toward other people.</p>
+  </div>
+
+  <div class="card">
+    <span class="b bi">Advanced</span>
+    <p class="ct">Sympatheia — The Cosmic Perspective</p>
+    <p class="cb">The Stoic concept that all things are connected as one living whole. When someone provokes you, remember: they are part of the same fabric you are. What harms them harms you. What you do to them, you do to yourself. This is not poetry — it is their physics.</p>
+  </div>
+</div>
+
+<!-- ═══ SECTION 5: THE JOURNEY ═══ -->
+<div class="sec" data-label="The Journey" data-icon="🗺">
+  <div class="sh">
+    <h2>Your Phased Roadmap</h2>
+    <p>Not a 30-day transformation. A years-long construction of a man. Each phase builds the foundation for the one after it.</p>
+  </div>
+
+  <div class="qt">"First say to yourself what you would be; and then do what you have to do."<cite>— Epictetus, Discourses</cite></div>
+
+  <div class="ph">Phase 1 · months 1 to 2 · awareness</div>
+  <div class="card">
+    <span class="b bs">The work: understand yourself before trying to change yourself</span>
+    <p class="ct">Build the Foundation</p>
+    <p class="cb">
+      <strong>Read:</strong> The Daily Stoic + Meditations (Hays translation)<br>
+      <strong>Practice:</strong> Evening journaling every night — the three questions. Morning premeditatio malorum. Cold showers starting today.<br>
+      <strong>Single focus:</strong> Notice when you are triggered. Don't fight it yet — observe it and name it. Build your self-awareness to surgical precision before attempting to intervene.<br>
+      <strong>Success looks like:</strong> You can catch the lash-out <em>during</em> it, even if you cannot stop it yet. You know what triggered it and why.
+    </p>
+  </div>
+
+  <div class="ph">Phase 2 · months 3 to 4 · discipline</div>
+  <div class="card">
+    <span class="b bi">The work: create the gap between trigger and response</span>
+    <p class="ct">Build the Habits</p>
+    <p class="cb">
+      <strong>Read:</strong> Enchiridion (Epictetus) + The Obstacle Is the Way<br>
+      <strong>Practice:</strong> Full morning ritual locked in. The 3-second rule applied actively in every conversation. Weekly voluntary discomfort begins.<br>
+      <strong>Single focus:</strong> Delay between trigger and response. Your goal is not perfect calm — it is a longer and longer gap before reaction. Every extra second of pause is a rep. Reps compound.<br>
+      <strong>Success looks like:</strong> You catch the trigger before lashing out at least 50% of the time. The gap is getting longer.
+    </p>
+  </div>
+
+  <div class="ph">Phase 3 · months 5 to 6 · testing</div>
+  <div class="card">
+    <span class="b bw">The work: enter the fire deliberately, as training</span>
+    <p class="ct">Apply the Philosophy Where It Is Hardest</p>
+    <p class="cb">
+      <strong>Read:</strong> How to Think Like a Roman Emperor + A Guide to the Good Life<br>
+      <strong>Practice:</strong> The PAUSE method becomes your default in-the-moment tool. Every confrontation is debriefed in your journal that night. Sage visualization begins.<br>
+      <strong>Single focus:</strong> Seek situations that previously would have broken you. Let people challenge your beliefs — not as threats but as training. This is the sparring phase.<br>
+      <strong>Success looks like:</strong> People around you notice a shift. You respond where you used to react. Some of them ask what's changed.
+    </p>
+  </div>
+
+  <div class="ph">Phase 4 · months 7 to 12 · depth</div>
+  <div class="card">
+    <span class="b bd">The work: transform the underlying beliefs, not just the behavior</span>
+    <p class="ct">Go to the Source</p>
+    <p class="cb">
+      <strong>Read:</strong> Letters from a Stoic + Discourses + On Anger (Seneca)<br>
+      <strong>Practice:</strong> Full daily routine is automatic. Negative visualization and memento mori practiced daily. Amor fati is your active response to every setback.<br>
+      <strong>Single focus:</strong> Stop managing emotions and start transforming the beliefs that create them. Your identity is no longer fused with your opinions. Challenges feel different now — like tests, not threats.<br>
+      <strong>Success looks like:</strong> You find it genuinely strange when people lash out. The Stoic response has become natural, not performed.
+    </p>
+  </div>
+
+  <div class="ph">Phase 5 · year 2 and beyond · integration</div>
+  <div class="card">
+    <span class="b bi">The work: become the philosophy, not someone who practices it</span>
+    <p class="ct">The Practices Stop Being Practices. They Become You.</p>
+    <p class="cb">
+      <strong>Read:</strong> The Inner Citadel (Hadot) + Philosophy as a Way of Life (Hadot) + revisit Meditations with new eyes<br>
+      <strong>Practice:</strong> Stoicism is no longer a routine. It is how you see. Teach it — explaining Stoicism to someone else is one of the deepest forms of learning it.<br>
+      <strong>Single focus:</strong> Deepen and refine. Return to the primary texts. Notice how differently they read now that you have lived them.<br>
+      <strong>Success looks like:</strong> The version you described. The calmest man in the room. Not because nothing moves you — but because you have built something inside that moves with you through everything.
+    </p>
+  </div>
+
+  <div class="qt" style="margin-top:1.6rem">"Waste no more time arguing what a good man should be. Be one."<cite>— Marcus Aurelius, Meditations</cite></div>
+
+  <div class="ib" style="margin-top:.8rem"><strong>The honest warning Epictetus would give you:</strong> Most people mistake reading about Stoicism for practicing it. The books are a map. The cold shower, the journal, the controlled breath in the moment someone challenges your belief — that is the territory. Go there every single day.</div>
+</div>
+
+</main>
+
+<script>
+(function(){
+  var secs=document.querySelectorAll('.sec');
+  var nav=document.getElementById('nav');
+  secs.forEach(function(s,i){
+    var btn=document.createElement('button');
+    btn.className='tab'+(i===0?' on':'');
+    btn.innerHTML=s.getAttribute('data-icon')+'&nbsp;'+s.getAttribute('data-label');
+    btn.addEventListener('click',function(){
+      secs.forEach(function(x){x.classList.remove('on')});
+      nav.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on')});
+      s.classList.add('on');
+      btn.classList.add('on');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    nav.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>
